@@ -107,3 +107,35 @@ module.exports = {
       ] }
   ]
 };
+/* zusätzliche Abschnitte auf allen Serienseiten, Deutsch */
+Object.assign(module.exports, {
+  traits: { Blonde: "blond", Brunette: "brünett", Redhead: "rothaarig", Slim: "schlank", Petite: "zierlich", Curvy: "kurvig", Chubby: "kurvig", Athletic: "sportlich", Muscle: "muskulös", Fit: "sportlich", Latina: "Latina", Asian: "asiatisch", European: "europäisch", British: "britisch", Japanese: "japanisch", Korean: "koreanisch", Playful: "verspielt", Flirty: "flirtend", Brat: "frech", Dominant: "dominant", Sweet: "süß", Shy: "schüchtern", Seductress: "verführerisch", Jealous: "eifersüchtig", Goth: "Goth", Mature: "reif", Cougar: "selbstbewusst" },
+  s2: {
+    howTitle: S => `So schaust du ${S.title}`,
+    how: S => [
+      `Öffne die Serie über den Button auf dieser Seite auf Candy AI; Folge 1 startet sofort, ohne Konto und ohne Bezahlung.`,
+      S.free >= 2 ? `Für Folge 2 legst du ein kostenloses Candy-Konto an: Eine E-Mail-Adresse genügt, und die Folge bleibt kostenlos.` : `Folge 2 ist die erste Bezahlfolge dieser Serie, entscheide also nach Folge 1.`,
+      S.paid ? `Ab Folge ${S.free + 1} brauchst du Candy Premium. Jede Folge kostet ${S.paid} Tokens; Premium enthält ${S.tpm} Tokens im Monat, und die ${S.n - S.free} Bezahlfolgen ergeben zusammen ${S.total} Tokens.` : `Es gibt keine Bezahlfolge: Mit Konto ist die ganze Serie kostenlos.`
+    ],
+    costTitle: "Folge für Folge",
+    running: t => `bisher insgesamt: ${t} Tokens`,
+    castTitle: "Die Besetzung",
+    castLine: (p, info) => `${p.name}${p.creator ? " ist eine Candy Creator, der KI-Zwilling einer echten Darstellerin, mit ihrer Zustimmung erstellt" : " ist ein Candy-Charakter"}${p.age ? `, ${p.age} Jahre alt` : ""}${info.traits.length ? `, von Candy als ${info.traits.join(", ")} beschrieben` : ""}. ${info.others.length ? `Neben dieser Serie spielt sie in ${info.k} ${info.k > 1 ? "weiteren Serien" : "weiteren Serie"} mit, darunter ${info.others.join(", ")}.` : `Das ist bisher ihre einzige Serie.`} Du kannst auf Candy auch direkt mit ihr chatten.`,
+    noCast: S => `Candy ordnet der Besetzung von ${S.title} kein Chat-Profil zu, die Figuren existieren also nur in der Serie. Die Inhaltsangabe ist der beste Hinweis darauf, wer sie sind.`,
+    placeTitle: "Ihr Platz im Katalog",
+    place: S => {
+      const out = [];
+      if (S.catInfo.length) out.push(`${S.title} gehört zum ${S.catInfo.map(c => `Thema ${c.link} (${c.n} Serien)`).join(" und zum ")}.`);
+      if (S.collInfo.length) out.push(`Wir führen sie auch in ${S.collInfo.map(c => c.link).join(", ")}, ${S.collInfo.length > 1 ? "unseren Sammlungen" : "einer unserer Sammlungen"} rund um den Schauplatz jeder Geschichte.`);
+      if (S.siblings.length) out.push(`Serien mit demselben Thema sind zum Beispiel ${S.siblings.join(", ")}.`);
+      out.push(S.n > 5 ? `Mit ${S.n} Folgen ist sie länger als die meisten Serien, die in der Regel nach fünf enden.` : `Wie die meisten Serien im Katalog erzählt sie ihre Geschichte in ${S.n} Folgen.`);
+      return out;
+    },
+    faq: S => [
+      [`Wie lang ist ${S.title}?`, `${S.n} Folgen von je etwa einer Minute, also insgesamt rund ${S.n} Minuten.`],
+      [`Was kostet ${S.title} komplett?`, S.total ? `${S.total} Tokens für die ${S.n - S.free} Bezahlfolgen (je ${S.paid} Tokens), zusätzlich zu den ${S.free} kostenlosen. Premium enthält ${S.tpm} Tokens im Monat.` : `Nichts: Alle Folgen sind mit einem Candy-Konto kostenlos.`],
+      [`Kann ich ${S.title} auf dem Handy schauen?`, `Ja. Candy Shorts sind Hochkant-Videos, die im Handy-Browser auf candy.ai laufen; eine App ist nicht nötig.`],
+      [`Hat ${S.title} Untertitel?`, `Candy-Shorts-Folgen haben Untertitel auf Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch und Japanisch.`]
+    ]
+  }
+});

@@ -13,6 +13,9 @@ const VID = fs.existsSync(path.join(__dirname, "data/videos.json")) ? require(".
 const EPS = fs.existsSync(path.join(__dirname, "data/episodes.json")) ? require("./data/episodes.json") : {};
 /* hand-written series guides (src/guides/<lang>.js), by Candy slug */
 const GUIDES = Object.fromEntries(LANGS.map(l => [l, fs.existsSync(path.join(__dirname, `src/guides/${l}.js`)) ? require(`./src/guides/${l}.js`) : {}]));
+/* batches: src/guides/batch-*.js export { slug: { en: [[h, [p…]]…], fr: …, de: … } } */
+for (const f of fs.existsSync(path.join(__dirname, "src/guides")) ? fs.readdirSync(path.join(__dirname, "src/guides")).filter(f => /^batch-\d+\.js$/.test(f)).sort() : [])
+  for (const [slug, g] of Object.entries(require(`./src/guides/${f}`))) for (const l of LANGS) if (g[l]) GUIDES[l][slug] = g[l];
 const OUT = path.join(__dirname, "public");
 const PARAMS = `via=${C.affiliate.via}&fp_sid=${C.affiliate.subid}`;
 
@@ -193,13 +196,17 @@ ${grid(NEWEST, C.eager)}
       castInfo: castP.map(p => ({ link: `<a href="${L(p.path)}">${esc(p.short)}</a>`, k: p.series.length - 1 })),
       creators: castP.filter(p => p.creator).map(p => p.name),
       cats, catLinks: listJoin(cats.map(c => `<a href="${L(catPath(c))}">${esc(catName(c))}</a>`)),
-      catRank: mainCat ? { n: catSeries(mainCat).length, link: `<a href="${L(catPath(mainCat))}">${esc(catName(mainCat))}</a>` } : null };
+      catRank: mainCat ? { n: catSeries(mainCat).length, link: `<a href="${L(catPath(mainCat))}">${esc(catName(mainCat))}</a>` } : null,
+      catInfo: cats.map(c => ({ n: catSeries(c).length, link: `<a href="${L(catPath(c))}">${esc(catName(c))}</a>` })),
+      collInfo: collOf(s).map(k => ({ link: `<a href="${L(`/collection/${k}/`)}">${esc(T.collections[k].name)}</a>` })),
+      siblings: (mainCat ? catSeries(mainCat).filter(x => x !== s).sort((a, b) => (hash(s.slug + a.slug) % 997) - (hash(s.slug + b.slug) % 997)).slice(0, 3) : []).map(x => `<a href="${L(x.path)}">${esc(title(x))}</a>`),
+      castFull: castP.map(p => { const others = p.series.filter(x => x !== s); return { p, info: { k: others.length, others: others.slice(0, 3).map(x => `<a href="${L(x.path)}">${esc(title(x))}</a>`), traits: [...new Set(p.tags.map(t => T.traits[t]).filter(Boolean))].slice(0, 3) } }; }) };
   };
   for (const s of S) {
     const F = facts(s), X = T.series, ok = translated(s);
     const crumbs = [["/", U.allSeries], ...(F.cats[0] ? [[catPath(F.cats[0]), T.cats[F.cats[0]].h1]] : []), [s.path, F.title]];
     const castP = s.cast.map(id => STAR[id]).filter(Boolean);
-    const qa = X.faq(F);
+    const qa = X.faq(F).concat(T.s2.faq(F));
     const o = { path: s.path, title: X.title(F), ogTitle: F.title, desc: X.desc(F), img: cdn(s.poster, C.heroW), preload: cdn(s.poster, C.heroW), ogType: "video.tv_show", crumbs, cls: "series", noindex: !ok,
       ld: [{ "@context": "https://schema.org", "@type": "TVSeries", name: F.title, description: desc(s), image: cdn(s.poster, C.heroW), numberOfEpisodes: s.n, isFamilyFriendly: false, inLanguage: lang,
         ...(castP.length ? { actor: castP.map(p => ({ "@type": "Person", name: p.name, url: C.domain + L(p.path) })) } : {}), genre: F.cats.map(catName), url: C.domain + L(s.path) }, { "@context": "https://schema.org", "@type": "WebPage", url: C.domain + L(s.path), inLanguage: lang, dateModified: checked, isPartOf: { "@type": "WebSite", name: C.name, url: C.domain + "/" } }, crumbLd(crumbs), faqLd(qa)] };
@@ -216,8 +223,11 @@ ${grid(NEWEST, C.eager)}
 </div></article>
 ${(GUIDES[lang][s.candy] || []).map(([h, t]) => `<section class="wrap sect prose guide"><h2>${esc(h)}</h2>${[].concat(t).map(p => `<p>${esc(p)}</p>`).join("")}</section>`).join("\n")}
 <section class="wrap sect prose"><h2>${X.takeTitle}</h2>${X.take(F).map(t => `<p>${t}</p>`).join("")}</section>
-<section class="wrap sect"><h2>${X.epTitle}</h2><p class="small">${T.eps(s.n)} · ${M.epLen}</p><ol class="epgrid">${s.costs.map((c, i) => { const k = (EPS[s.candy] || [])[i]; return `<li><a href="${go(s)}" ${ext}><span class="ep-img">${k ? `<img src="${cdn(k, 240)}" alt="${esc(M.epStillAlt(i + 1))}" width="120" height="213" loading="lazy" decoding="async">` : ""}<span class="ep-n">${i + 1}</span></span><span class="ep-t">${U.episode(i + 1)}</span><span class="ep-a ${c ? "paid" : "free"}">${c ? X.epPaid(c) : X.epFree(i + 1)}</span></a></li>`; }).join("")}</ol></section>
+<section class="wrap sect prose"><h2>${esc(T.s2.howTitle(F))}</h2><ol class="steps">${T.s2.how(F).map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
+<section class="wrap sect"><h2>${X.epTitle}</h2><p class="small">${T.eps(s.n)} · ${M.epLen}</p><ol class="epgrid">${s.costs.map((c, i) => { const k = (EPS[s.candy] || [])[i]; return `<li><a href="${go(s)}" ${ext}><span class="ep-img">${k ? `<img src="${cdn(k, 240)}" alt="${esc(M.epStillAlt(i + 1))}" width="120" height="213" loading="lazy" decoding="async">` : ""}<span class="ep-n">${i + 1}</span></span><span class="ep-t">${U.episode(i + 1)}</span><span class="ep-a ${c ? "paid" : "free"}">${c ? X.epPaid(c) : X.epFree(i + 1)}</span>${c ? `<span class="ep-run">${T.s2.running(sum(s.costs.slice(0, i + 1)))}</span>` : ""}</a></li>`; }).join("")}</ol></section>
 ${castP.length ? `<section class="wrap sect"><h2>${X.castTitle(F)}</h2><div class="cast">${castP.map(p => `<div class="cast-c"><a href="${L(p.path)}"><img src="${cdn(p.img, C.faceW)}" alt="${esc(p.name)}" width="120" height="160" loading="lazy" decoding="async"></a><div><a class="cast-n" href="${L(p.path)}">${esc(p.name)}${p.creator ? " ★" : ""}</a><p class="small">${X.castMore(p, p.series.length - 1)}</p><a class="link-ext" href="${goStar(p)}" ${ext}>${T.chatWith(p.short)} →</a></div></div>`).join("")}</div></section>` : ""}
+<section class="wrap sect prose"><h2>${T.s2.castTitle}</h2>${F.castFull.length ? F.castFull.map(c => `<p>${T.s2.castLine(c.p, c.info)}</p>`).join("") : `<p>${esc(T.s2.noCast(F))}</p>`}</section>
+<section class="wrap sect prose"><h2>${T.s2.placeTitle}</h2>${T.s2.place(F).map(t => `<p>${t}</p>`).join("")}</section>
 ${(() => { const i = NAV_ORDER.indexOf(s.slug), pv = BYSLUG[NAV_ORDER[(i - 1 + NAV_ORDER.length) % NAV_ORDER.length]], nx = BYSLUG[NAV_ORDER[(i + 1) % NAV_ORDER.length]]; return `<nav class="wrap sect pn"><a href="${L(pv.path)}"><small>← ${M.prev}</small>${esc(title(pv))}</a><a href="${L(nx.path)}"><small>${M.next} →</small>${esc(title(nx))}</a></nav>`; })()}
 <section class="wrap sect"><h2>${X.relatedTitle}</h2>${grid(related(s))}</section>
 <div class="wrap">${faq(qa, X.faqTitle)}</div>`;

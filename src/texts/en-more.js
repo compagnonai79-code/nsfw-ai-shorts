@@ -108,3 +108,35 @@ module.exports = {
       ] }
   ]
 };
+/* extra series-page sections (all series), English */
+Object.assign(module.exports, {
+  traits: { Blonde: "blonde", Brunette: "brunette", Redhead: "redhead", Slim: "slim", Petite: "petite", Curvy: "curvy", Chubby: "curvy", Athletic: "athletic", Muscle: "muscular", Fit: "athletic", Latina: "Latina", Asian: "Asian", European: "European", British: "British", Japanese: "Japanese", Korean: "Korean", Playful: "playful", Flirty: "flirty", Brat: "bratty", Dominant: "dominant", Sweet: "sweet", Shy: "shy", Seductress: "seductive", Jealous: "jealous", Goth: "goth", Mature: "mature", Cougar: "confident" },
+  s2: {
+    howTitle: S => `How to watch ${S.title}`,
+    how: S => [
+      `Open the series on Candy AI with the button on this page; episode 1 starts right away, with no account and no payment.`,
+      S.free >= 2 ? `For episode 2, create a free Candy account: an email address is enough, and the episode is still free.` : `Episode 2 is the first paid episode of this series, so decide after episode 1.`,
+      S.paid ? `From episode ${S.free + 1}, you need Candy Premium. Each episode costs ${S.paid} tokens; Premium includes ${S.tpm} tokens a month, and the ${S.n - S.free} paid episodes add up to ${S.total} tokens.` : `There is no paid episode: the whole series is free once you have an account.`
+    ],
+    costTitle: "Episode by episode",
+    running: t => `total so far: ${t} tokens`,
+    castTitle: "About the cast",
+    castLine: (p, info) => `${p.name}${p.creator ? " is a Candy Creator, the AI twin of a real performer made with her approval" : " is a Candy character"}${p.age ? `, ${p.age} years old` : ""}${info.traits.length ? `, described by Candy as ${info.traits.join(", ")}` : ""}. ${info.others.length ? `Besides this series, she plays in ${info.k} other ${info.k > 1 ? "series" : "series"}, including ${info.others.join(", ")}.` : `This is her only series so far.`} You can also chat with her directly on Candy.`,
+    noCast: S => `Candy does not link a chat profile to the cast of ${S.title}, so the characters only exist inside the series. The synopsis is the best guide to who they are.`,
+    placeTitle: "Where it sits in the catalogue",
+    place: S => {
+      const out = [];
+      if (S.catInfo.length) out.push(`${S.title} belongs to ${S.catInfo.map(c => `the ${c.link} theme (${c.n} series)`).join(" and ")}.`);
+      if (S.collInfo.length) out.push(`We also list it in ${S.collInfo.map(c => `${c.link}`).join(", ")}${S.collInfo.length > 1 ? ", our collections built around the setting of each story" : ", one of our collections built around the setting of each story"}.`);
+      if (S.siblings.length) out.push(`Series that share its theme include ${S.siblings.join(", ")}.`);
+      out.push(S.n > 5 ? `With ${S.n} episodes it is longer than most series, which usually stop at five.` : `Like most series in the catalogue, it tells its story in ${S.n} episodes.`);
+      return out;
+    },
+    faq: S => [
+      [`How long is ${S.title}?`, `${S.n} episodes of about a minute each, so roughly ${S.n} minutes in total.`],
+      [`How much does it cost to finish ${S.title}?`, S.total ? `${S.total} tokens for the ${S.n - S.free} paid episodes (${S.paid} tokens each), on top of the ${S.free} free ones. Premium includes ${S.tpm} tokens a month.` : `Nothing: every episode is free with a Candy account.`],
+      [`Can I watch ${S.title} on my phone?`, `Yes. Candy Shorts are vertical videos that play in the phone's browser on candy.ai; there is no app to install.`],
+      [`Does ${S.title} have subtitles?`, `Candy Shorts episodes come with subtitles in English, French, German, Spanish, Italian, Portuguese and Japanese.`]
+    ]
+  }
+});
