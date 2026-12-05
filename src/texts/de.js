@@ -34,7 +34,7 @@ module.exports = {
     starsMore: "Alle Darstellerinnen",
     guideTitle: "So funktionieren Candy Shorts",
     guide: c => [
-      `Candy Shorts sind kurze, KI-generierte Videoserien auf Candy AI. Jede Serie erzählt eine Geschichte in wenigen Folgen, meistens fünf, jeweils ein paar Minuten lang.`,
+      `Candy Shorts sind kurze, KI-generierte Videoserien auf Candy AI. Jede Serie erzählt eine Geschichte in wenigen Folgen, meistens fünf, jeweils etwa eine Minute lang.`,
       `Folge 1 läuft ohne Konto. Für Folge 2 braucht man meist ein kostenloses Candy-Konto. Ab Folge 3 sind die Folgen Premium-Mitgliedern vorbehalten und kosten Tokens: ${c.costs} Tokens pro Folge, je nach Serie. Premium enthält ${c.tpm} Tokens im Monat.`,
       `Viele Serien zeigen Frauen, mit denen du auf Candy auch chatten kannst, darunter die KI-Zwillinge echter Darstellerinnen (die Candy Creators). Ihre Seite hier listet alle Serien, in denen sie mitspielen.`
     ],
@@ -111,7 +111,7 @@ module.exports = {
       out.push([
         `${S.title} erzählt seine Geschichte in ${S.n} kurzen Folgen${lead ? ", mit " + lead + " in der Hauptrolle" : ""}.`,
         `${lead ? lead + (S.cast.length > 1 ? " tragen" : " trägt") + " die " + S.n + " Folgen von " + S.title : S.title + " läuft über " + S.n + " Folgen"}${S.catLinks ? ", eine Serie aus unserer Rubrik " + S.catLinks : ""}.`,
-        `In ${S.n} Folgen von je ein paar Minuten ${lead ? "stellt " + S.title + " " + lead + " in den Mittelpunkt" : "erzählt " + S.title + " seine ganze Geschichte"}.`
+        `In ${S.n} Folgen von je etwa einer Minute ${lead ? "stellt " + S.title + " " + lead + " in den Mittelpunkt" : "erzählt " + S.title + " seine ganze Geschichte"}.`
       ][S.v(3)]);
       if (S.free === S.n) out.push(`Alle Folgen sind kostenlos, du kannst die Serie also bis zum Ende ansehen, ohne etwas zu bezahlen.`);
       else out.push(`${S.free === 1 ? "Nur die erste Folge ist" : "Die ersten " + S.free + " Folgen sind"} kostenlos. Die ${S.n - S.free} folgenden kosten je ${S.paid} Tokens, ${S.total} Tokens für die ganze Serie: ${S.total <= S.tpm ? "das passt in die " + S.tpm + " Tokens, die ein Monat Premium enthält." : "mehr als die " + S.tpm + " Tokens, die ein Monat Premium enthält."}`);
@@ -137,7 +137,7 @@ module.exports = {
     desc: "Was Candy Shorts sind, welche Folgen kostenlos sind, was Tokens und Premium kosten und wie du eine Serie nach Thema oder Darstellerin findest.",
     h1: "So funktionieren Candy Shorts",
     body: c => [
-      ["Was Candy Shorts sind", `Candy Shorts sind kurze, mit KI erzeugte Videoserien, die Candy AI veröffentlicht. Derzeit gibt es ${c.n} Serien mit insgesamt ${c.eps} Folgen. Eine Serie hat meist fünf Folgen von wenigen Minuten; die längste hat ${c.maxEps}.`],
+      ["Was Candy Shorts sind", `Candy Shorts sind kurze, mit KI erzeugte Videoserien, die Candy AI veröffentlicht. Derzeit gibt es ${c.n} Serien mit insgesamt ${c.eps} Folgen. Eine Serie hat meist fünf Folgen von je etwa einer Minute; die längste hat ${c.maxEps}.`],
       ["Welche Folgen kostenlos sind", `Folge 1 jeder Serie läuft ohne Konto. Für Folge 2 braucht man meist ein kostenloses Candy-Konto. ${c.allFree} Serien sind von Anfang bis Ende kostenlos.`],
       ["Tokens und Premium", `Die übrigen Folgen sind Candy-Premium-Mitgliedern vorbehalten und kosten Tokens: ${c.costs} Tokens pro Folge, je nach Serie. Premium enthält jeden Monat ${c.tpm} Tokens. Am ${c.checked} kostete Premium ${c.yearly} ${c.cur} im Monat im Jahresabo oder ${c.monthly} ${c.cur} monatlich (Candys eigene Preise, die sich mit Aktionen ändern).`],
       ["Untertitel", "Die Folgen haben Untertitel auf Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch und Japanisch."],

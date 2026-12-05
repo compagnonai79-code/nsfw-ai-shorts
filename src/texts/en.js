@@ -34,7 +34,7 @@ module.exports = {
     starsMore: "All stars",
     guideTitle: "How Candy Shorts work",
     guide: c => [
-      `Candy Shorts are short, AI-generated video series published on Candy AI. Each series tells one story in a handful of episodes, usually five, a few minutes each.`,
+      `Candy Shorts are short, AI-generated video series published on Candy AI. Each series tells one story in a handful of episodes, usually five, about a minute each.`,
       `Episode 1 plays without an account. Episode 2 usually asks for a free Candy account. From episode 3 on, episodes are for Premium members and cost tokens: ${c.costs} tokens per episode depending on the series. Premium includes ${c.tpm} tokens a month.`,
       `Many series star girls you can also chat with on Candy, including the AI twins of real performers (the Candy Creators). Their pages here list all the series they appear in.`
     ],
@@ -112,7 +112,7 @@ module.exports = {
       out.push([
         `${S.title} tells its story in ${S.n} short episodes${lead ? ", with " + lead + " in the lead" : ""}.`,
         `${lead ? lead + (S.cast.length > 1 ? " share" : " carries") + " the " + S.n + " episodes of " + S.title : S.title + " runs over " + S.n + " episodes"}${S.catLinks ? ", a series from our " + S.catLinks + " " + plural(S.cats.length, "theme", "themes") : ""}.`,
-        `In ${S.n} episodes of a few minutes each, ${S.title} ${lead ? "puts " + lead + " at the centre of the story" : "plays out its whole story"}.`
+        `In ${S.n} episodes of about a minute each, ${S.title} ${lead ? "puts " + lead + " at the centre of the story" : "plays out its whole story"}.`
       ][S.v(3)]);
       if (S.free === S.n) out.push(`Every episode is free, so it costs nothing to watch it to the end.`);
       else out.push(`${S.free === 1 ? "Only the first episode is" : "The first " + S.free + " episodes are"} free. The ${S.n - S.free} that follow cost ${S.paid} tokens each, ${S.total} tokens for the whole series: ${S.total <= S.tpm ? "that fits in the " + S.tpm + " tokens a month of Premium includes." : "more than the " + S.tpm + " tokens included in one month of Premium."}`);
@@ -138,7 +138,7 @@ module.exports = {
     desc: "What Candy Shorts are, which episodes are free, what tokens and Premium cost, and how to find a series by theme or by actress.",
     h1: "How Candy Shorts work",
     body: c => [
-      ["What Candy Shorts are", `Candy Shorts are short video series generated with AI and published by Candy AI. There are ${c.n} series right now, ${c.eps} episodes in total. A series usually has five episodes of a few minutes; the longest has ${c.maxEps}.`],
+      ["What Candy Shorts are", `Candy Shorts are short video series generated with AI and published by Candy AI. There are ${c.n} series right now, ${c.eps} episodes in total. A series usually has five episodes of about a minute each; the longest has ${c.maxEps}.`],
       ["Which episodes are free", `Episode 1 of every series plays without creating an account. Episode 2 usually needs a free Candy account. ${c.allFree} series are free from start to finish.`],
       ["Tokens and Premium", `The other episodes are for Candy Premium members and cost tokens: ${c.costs} tokens per episode, depending on the series. Premium includes ${c.tpm} tokens every month. On ${c.checked}, Premium cost ${c.cur}${c.yearly} a month on the yearly plan, or ${c.cur}${c.monthly} month to month (Candy's own prices, which change with its promotions).`],
       ["Subtitles", "Episodes come with subtitles in English, French, German, Spanish, Italian, Portuguese and Japanese."],
