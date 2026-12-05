@@ -7,6 +7,8 @@ const { checked, series: RAW } = require("./data/shorts.json");
 const TR = fs.existsSync(path.join(__dirname, "data/tr.json")) ? require("./data/tr.json") : {}; /* official FR/DE titles + synopses (candyshorts.com), by Candy slug */
 const TR_ALIAS = require("./tools/tr-alias.json"); /* old series: candy.ai slug → candyshorts.com slug (same poster number) */
 const CAST = Object.fromEntries(require("./data/cast.json").map(p => [p.id, p]));
+/* episode 1 video of each series (public on candy.ai, played from Candy's CDN as a short muted preview) */
+const VID = fs.existsSync(path.join(__dirname, "data/videos.json")) ? require("./data/videos.json") : {};
 const OUT = path.join(__dirname, "public");
 const PARAMS = `via=${C.affiliate.via}&fp_sid=${C.affiliate.subid}`;
 
@@ -110,8 +112,8 @@ ${o.body}
 </html>`;
 
   /* ----- blocks ----- */
-  const card = (s, i = 99) => `<a class="card" href="${L(s.path)}" data-scope="${s.scope}" data-cats="${s.cats.map(c => c.toLowerCase()).join(" ")}"${s.isNew ? " data-new" : ""}>
-<span class="poster"><img src="${cdn(s.poster, C.cardW)}" alt="" width="210" height="300"${i < C.eager ? (i === 0 ? ' fetchpriority="high"' : "") : ' loading="lazy" decoding="async"'}>${s.isNew ? `<span class="badge">${T.newBadge}</span>` : ""}</span>
+  const card = (s, i = 99) => `<a class="card" href="${L(s.path)}" data-scope="${s.scope}" data-cats="${s.cats.map(c => c.toLowerCase()).join(" ")}"${s.isNew ? " data-new" : ""}${VID[s.candy] ? ` data-v="${esc(VID[s.candy])}"` : ""}>
+<span class="poster"><img src="${cdn(s.poster, C.cardW)}" alt="" width="210" height="300"${i < C.eager ? (i === 0 ? ' fetchpriority="high"' : "") : ' loading="lazy" decoding="async"'}>${s.isNew ? `<span class="badge">${T.newBadge}</span>` : ""}${VID[s.candy] ? `<span class="pv-dot" aria-hidden="true">▶</span>` : ""}</span>
 <span class="c-t">${esc(title(s))}</span><span class="c-m">${T.eps(s.n)} · ${T.freeShort(s.free)}</span></a>`;
   const grid = (list, eager = 0) => `<div class="grid">${list.map((s, i) => card(s, i < eager ? i : 99)).join("")}</div>`;
   const face = p => `<a class="face" href="${L(p.path)}"><img src="${cdn(p.img, C.faceW)}" alt="" width="120" height="160" loading="lazy" decoding="async"><span>${esc(p.name)}${p.creator ? " ★" : ""}</span><small>${p.series.length} ${p.series.length === 1 ? U.seriesWord[0] : U.seriesWord[1]}</small></a>`;
@@ -171,7 +173,7 @@ ${grid(NEWEST, C.eager)}
       ld: [{ "@context": "https://schema.org", "@type": "TVSeries", name: F.title, description: desc(s), image: cdn(s.poster, C.heroW), numberOfEpisodes: s.n, isFamilyFriendly: false, inLanguage: lang,
         ...(castP.length ? { actor: castP.map(p => ({ "@type": "Person", name: p.name, url: C.domain + L(p.path) })) } : {}), genre: F.cats.map(catName), url: C.domain + L(s.path) }, crumbLd(crumbs), faqLd(qa)] };
     o.body = `<article class="wrap s-top">
-<figure class="s-poster"><img src="${cdn(s.poster, C.heroW)}" alt="${esc(F.title)} – ${U.poster}" width="420" height="600" fetchpriority="high"></figure>
+<figure class="s-poster"><img src="${cdn(s.poster, C.heroW)}" alt="${esc(F.title)} – ${U.poster}" width="420" height="600" fetchpriority="high">${VID[s.candy] ? `<video class="s-vid" muted playsinline preload="none" data-src="${esc(VID[s.candy])}" aria-label="${esc(U.preview)}"></video><span class="pv-tag">▶ ${U.preview}</span>` : ""}</figure>
 <div class="s-main">
 <p class="kicker">${X.kicker(F)}</p>
 <h1>${esc(F.title)}${F.castNew ? `<span class="h1-sub">${U.with} ${esc(F.castList)}</span>` : ""}</h1>

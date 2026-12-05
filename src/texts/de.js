@@ -7,7 +7,7 @@ module.exports = {
     guideLink: "So funktionieren Candy Shorts", newLink: "Neue Serien", aboutLink: "Über uns", privacyLink: "Datenschutz", termsLink: "Nutzungsbedingungen",
     allThemes: "Alle Themen", noMatch: "Keine Serie passt zu diesen Filtern.", seriesWord: ["Serie", "Serien"], episode: n => `Folge ${n}`,
     with: "mit", poster: "Poster", otherThemes: "Weitere Themen", faq: "Häufige Fragen", fullGuide: "Der ganze Ratgeber: kostenlose Folgen, Tokens und Premium →",
-    factSeries: "Serien", factEps: "Folgen", factFree: "Kostenlose Folgen", untranslated: "Inhaltsangabe nur auf Englisch verfügbar.", lang: "Sprache", more: "weiteren" },
+    factSeries: "Serien", factEps: "Folgen", factFree: "Kostenlose Folgen", untranslated: "Inhaltsangabe nur auf Englisch verfügbar.", lang: "Sprache", preview: "Vorschau", more: "weiteren" },
   tagline: "Der unabhängige Ratgeber zu Candy Shorts",
   nav: [["/", "Alle Serien"], ["/new/", "Neu"], ["/stars/", "Darstellerinnen"], ["/how-candy-shorts-work/", "So geht's"]],
   scopes: [["all", "Alle"], ["creators", "Candy Creators"], ["candy", "Candy-Charaktere"], ["other", "Andere"]],

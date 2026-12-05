@@ -92,3 +92,9 @@ p{margin:0 0 1em}
 .agebox .btn{display:block;width:100%;margin-top:10px}
 .ag-18{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc-d);font-weight:800;margin:0 auto 10px}
 @media(max-width:700px){.top-in{gap:8px 12px;padding-top:8px;padding-bottom:6px}.langs{margin-left:auto}.nav{order:3;width:100%;margin-left:0}}
+/* video previews */
+.poster .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .25s;pointer-events:none}.poster .pv.on{opacity:1}
+.pv-dot{position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;display:grid;place-items:center;transition:opacity .2s}
+.card:hover .pv-dot{opacity:0}
+.s-poster{position:relative}.s-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;opacity:0;transition:opacity .35s}.s-vid.on{opacity:1}
+.pv-tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none}

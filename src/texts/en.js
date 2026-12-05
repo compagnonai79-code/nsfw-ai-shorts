@@ -7,7 +7,7 @@ module.exports = {
     guideLink: "How Candy Shorts work", newLink: "New series", aboutLink: "About", privacyLink: "Privacy", termsLink: "Terms",
     allThemes: "All themes", noMatch: "No series match these filters.", seriesWord: ["series", "series"], episode: n => `Episode ${n}`,
     with: "with", poster: "poster", otherThemes: "Other themes", faq: "FAQ", fullGuide: "Full guide: free episodes, tokens and Premium →",
-    factSeries: "Series", factEps: "Episodes", factFree: "Free episodes", untranslated: "Synopsis available in English only.", lang: "Language", more: "more" },
+    factSeries: "Series", factEps: "Episodes", factFree: "Free episodes", untranslated: "Synopsis available in English only.", lang: "Language", preview: "Preview", more: "more" },
   tagline: "The independent guide to Candy Shorts",
   nav: [["/", "All series"], ["/new/", "New"], ["/stars/", "Stars"], ["/how-candy-shorts-work/", "How it works"]],
   scopes: [["all", "All"], ["creators", "Candy Creators"], ["candy", "Candy characters"], ["other", "Others"]],
