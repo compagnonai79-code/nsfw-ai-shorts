@@ -170,6 +170,7 @@ ${o.body}
     const o = { path: "/", nav: "/", title: T.home.title(G), desc: T.home.desc(G), img: cdn(NEWEST[0].poster, C.heroW), preload: cdn(NEWEST[0].poster, C.cardW),
       ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: C.name, url: C.domain + L("/"), inLanguage: lang, publisher: { "@type": "Organization", name: C.name, url: C.domain + "/", logo: C.domain + "/favicon.svg" } }, faqLd(qa)] };
     o.body = `<section class="wrap hero"><h1>${T.home.h1}</h1><p class="lead">${T.home.lead(G)}</p></section>
+<section class="wrap sect top-home"><div class="sect-h"><h2>${T.lists.top.h1}</h2><a href="${L("/top-10/")}">${T.lists.top.name} →</a></div><ol class="ranked strip">${TOP10.map((s, i) => `<li><span class="rk">${i + 1}</span>${card(s, i < 4 ? i : 99)}</li>`).join("")}</ol></section>
 <section class="wrap catalog" id="catalog">
 <div class="tabs" role="tablist">${T.scopes.map(([k, l], i) => `<button type="button" role="tab" data-scope="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
 <div class="chips"><button type="button" class="chip" data-cat="" aria-pressed="true">${U.allThemes}</button>${chips.map(([k, l]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>
