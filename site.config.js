@@ -3,7 +3,7 @@ module.exports = {
   name: "NSFW AI Shorts",
   domain: "https://nsfw-ai-shorts.com",
   /* Candy affiliate: code + Sub ID (max 8 characters) for this site */
-  affiliate: { via: "ic3p7r", subid: "aishorts" },
+  affiliate: { via: "ic3p7r", subid: "aishorts", link: "https://candyai.gg/home2?via=ic3p7r&fp_sid=aishorts" },
   /* home grid: how many posters load without lazy-loading */
   eager: 6,
   /* poster widths asked from Candy's image CDN */
