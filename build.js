@@ -3,7 +3,7 @@ const fs = require("fs"), path = require("path");
 const C = require("./site.config.js");
 const LANGS = ["en", "fr", "de"];
 const TX = Object.fromEntries(LANGS.map(l => [l, require(`./src/texts/${l}.js`)]));
-const { checked, series: RAW } = require("./data/shorts.json");
+const { checked, series: RAW, removed: GONE = [] } = require("./data/shorts.json"); /* GONE: series removed by Candy → closest live series */
 const TR = fs.existsSync(path.join(__dirname, "data/tr.json")) ? require("./data/tr.json") : {}; /* official FR/DE titles + synopses (candyshorts.com), by Candy slug */
 const TR_ALIAS = require("./tools/tr-alias.json"); /* old series: candy.ai slug → candyshorts.com slug (same poster number) */
 const CAST = Object.fromEntries(require("./data/cast.json").map(p => [p.id, p]));
@@ -173,7 +173,7 @@ ${grid(NEWEST, C.eager)}
       ld: [{ "@context": "https://schema.org", "@type": "TVSeries", name: F.title, description: desc(s), image: cdn(s.poster, C.heroW), numberOfEpisodes: s.n, isFamilyFriendly: false, inLanguage: lang,
         ...(castP.length ? { actor: castP.map(p => ({ "@type": "Person", name: p.name, url: C.domain + L(p.path) })) } : {}), genre: F.cats.map(catName), url: C.domain + L(s.path) }, crumbLd(crumbs), faqLd(qa)] };
     o.body = `<article class="wrap s-top">
-<figure class="s-poster"><img src="${cdn(s.poster, C.heroW)}" alt="${esc(F.title)} – ${U.poster}" width="420" height="600" fetchpriority="high">${VID[s.candy] ? `<video class="s-vid" muted playsinline preload="none" data-src="${esc(VID[s.candy])}" aria-label="${esc(U.preview)}"></video><span class="pv-tag">▶ ${U.preview}</span>` : ""}</figure>
+<figure class="s-poster"><img src="${cdn(s.poster, C.heroW)}" alt="${esc(F.title)} – ${U.poster}" width="420" height="600" fetchpriority="high"></figure>
 <div class="s-main">
 <p class="kicker">${X.kicker(F)}</p>
 <h1>${esc(F.title)}${F.castNew ? `<span class="h1-sub">${U.with} ${esc(F.castList)}</span>` : ""}</h1>
@@ -259,6 +259,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("_redirects", [
   ...S.map(s => `/go/s/${s.slug} https://candy.ai/candy-shorts/series/${s.candy}?${PARAMS} 302`),
   ...STARS.map(p => `/go/c/${p.id} ${p.candy}?${PARAMS} 302`),
+  ...GONE.flatMap(r => [...LANGS.flatMap(l => [`${TX[l].prefix}/series/${r.slug}/ ${TX[l].prefix}/series/${r.to}/ 301`, `${TX[l].prefix}/series/${r.slug} ${TX[l].prefix}/series/${r.to}/ 301`]), `/go/s/${r.slug} /go/s/${r.to} 301`]),
   `/go/* https://candy.ai/candy-shorts?${PARAMS} 302`
 ].join("\n") + "\n");
 write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/style.css\n  Cache-Control: public, max-age=31536000, immutable\n/app.js\n  Cache-Control: public, max-age=31536000, immutable\n/favicon.svg\n  Cache-Control: public, max-age=604800\n`);

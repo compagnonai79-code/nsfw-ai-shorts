@@ -10,7 +10,7 @@
     });
   }
 
-  /* video previews: first seconds of episode 1, muted, looped (desktop hover on cards; autoplay on series pages) */
+  /* video previews: first seconds of episode 1, muted, looped (desktop hover on cards) */
   var LEN = 6, quiet = false;
   try { quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData); } catch (e) {}
   function preview(box, url) {
@@ -35,15 +35,6 @@
       c._pv.pause(); c._pv.removeAttribute("src"); c._pv.load(); c._pv.remove(); c._pv = null;
     });
   }
-  var sv = document.querySelector(".s-vid");
-  if (sv && !quiet) {
-    sv.addEventListener("timeupdate", function () { if (sv.currentTime >= LEN) sv.currentTime = 0; });
-    sv.addEventListener("playing", function () { sv.classList.add("on"); });
-    sv.addEventListener("error", function () { sv.remove(); });
-    sv.preload = "auto"; sv.src = sv.getAttribute("data-src");
-    var sp = sv.play(); if (sp && sp.catch) sp.catch(function () {});
-  }
-
   /* catalogue filters: tab (cast type) × chip (theme) */
   var cat = document.getElementById("catalog");
   if (!cat) return;

@@ -2,7 +2,7 @@
    Usage: node tools/import.js ../best-ai-nsfw-bots   then   node build.js */
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const main = path.resolve(process.argv[2] || "../best-ai-nsfw-bots");
-const { checked, series } = require(path.join(main, "src/data-shorts.js"));
+const { checked, series, removed = [] } = require(path.join(main, "src/data-shorts.js"));
 const ctx = { PROFILES: [] }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(main, "src/data-candy.js"), "utf8").replace(/^const /gm, "var "), ctx);
 const C = Object.fromEntries(ctx.CANDY_PROFILES.map(p => [p.id, p]));
@@ -11,6 +11,6 @@ const out = series.map(s => ({ slug: s.slug, candy: s.candy, title: s.title, des
 const ids = new Set(out.flatMap(s => s.cast));
 const cast = [...ids].map(id => { const p = C[id]; return { id, name: p.name, short: p.short || p.name.split(" ")[0], img: p.img, creator: !!p.creator,
   age: p.age || null, tags: p.tags || [], bio: (p.bio && p.bio.en) || "", candy: p.url.replace("://candy.ai/fr/", "://candy.ai/") }; });
-fs.writeFileSync(path.join(__dirname, "../data/shorts.json"), JSON.stringify({ checked, series: out }));
+fs.writeFileSync(path.join(__dirname, "../data/shorts.json"), JSON.stringify({ checked, removed: removed.map(r => ({ slug: r.slug, to: r.to })), series: out }));
 fs.writeFileSync(path.join(__dirname, "../data/cast.json"), JSON.stringify(cast));
 console.log(out.length + " series, " + cast.length + " cast members imported (" + checked + ").");
