@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /go/
+
+Sitemap: https://nsfw-ai-shorts.com/sitemap.xml
