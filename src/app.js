@@ -24,7 +24,7 @@
       c.hidden = !(okScope && okTheme);
       if (!c.hidden) n++;
     }
-    countEl.textContent = n + (n === 1 ? " series" : " series");
+    countEl.textContent = n + " " + (n === 1 ? countEl.getAttribute("data-one") : countEl.getAttribute("data-many"));
     empty.hidden = n > 0;
   }
   cat.querySelectorAll(".tabs button").forEach(function (b) {
