@@ -91,7 +91,7 @@ module.exports = {
      "Pour les amateurs d'histoires de belle-mère courtes et directes, avec une épouse délaissée."],
     ["Ninas Mann sagt das gemeinsame Abendessen kurzfristig wegen der Arbeit ab und lässt sie aufgestylt mit seinem 20-jährigen Sohn Evan zu Hause. Evan, der glaubt, sie höre ihn nicht, erzählt einem Freund am Telefon, wie umwerfend sie aussieht. Sie erwischt ihn, nennt ihn einen miserablen Lügner und fragt, ob er gut hingesehen hat, bevor sie das Kleid auszieht.",
      "Ein Abend mit Rachegeschmack: Der Ehemann versetzt sie, und sein Sohn ist derjenige, der sie bemerkt.",
-     "Für Fans kurzer, direkter Stiefmutter-Geschichten mit versetzter Ehefrau."]),
+     "Für Fans kurzer, direkter Stiefmutter-Geschichten mit versetzter Ehefrau. Die Spannung entsteht aus einem einzigen Abend: das Kleid, das abgesagte Essen und ein Stiefsohn, der sich verplappert hat."]),
   "my-stepmom-is-22-2": G(
     ["Kyle's father remarried last month, to a 22-year-old named Skye, and leaves for the whole summer, asking Kyle to take care of her. Skye finds him cuter than his photo, complains about leg day, and on her way to the shower mentions that the bathroom door does not close properly.",
      "A summer alone with a stepmom his own age. The synopsis says her rules are sit down, do not touch, just watch, until her best friend comes over.",

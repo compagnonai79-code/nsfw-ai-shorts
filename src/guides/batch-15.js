@@ -11,7 +11,7 @@ module.exports = {
      "Pour les amateurs de romance de bureau minimaliste et tendue, et du fantasme du PDG."],
     ["Eine neue Praktikantin wird von ihrem Milliardärs-Chef Mr. Kane lange festgehalten: Sie geht nicht, bevor die Präsentation fertig ist. Als sie sagt, sie sei fertig, fragt er sie nach seinem Namen. Sie antwortet Mr. Kane; er fragt noch einmal, und sie sagt Damian.",
      "Eine der seltenen Serien im Katalog aus Sicht der Praktikantin, mit einem männlichen Chef in der Machtrolle. Laut Inhaltsangabe sieht seine Partnerin später ein Video, und dann weiß die Praktikantin genau, was sie wert ist.",
-     "Für Fans minimalistischer, spannungsgeladener Büroromanzen und der CEO-Fantasie."]),
+     "Für Fans minimalistischer, spannungsgeladener Büroromanzen und der CEO-Fantasie. Die erste Folge besteht fast nur aus einem Blickwechsel und einem Namen, was die Machtverhältnisse umso deutlicher macht."]),
   "my-girlfriend-s-big-sister-is-riley-reid": G(
     ["Noah's girlfriend Emma brings him home for a lake weekend and never mentioned that her big sister is Riley Reid. Their mother tells Riley not to corrupt him; Riley promises nothing and asks him to do her back while the family is right there. She dares him to dive in, and reminds him of the family rule: what happens at the lake stays at the lake.",
      "A family lake weekend where the big sister tests whether he is good enough for her little sister.",
