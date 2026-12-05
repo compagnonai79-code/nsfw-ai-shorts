@@ -16,6 +16,11 @@ const GUIDES = Object.fromEntries(LANGS.map(l => [l, fs.existsSync(path.join(__d
 /* batches: src/guides/batch-*.js export { slug: { en: [[h, [p…]]…], fr: …, de: … } } */
 for (const f of fs.existsSync(path.join(__dirname, "src/guides")) ? fs.readdirSync(path.join(__dirname, "src/guides")).filter(f => /^batch-\d+\.js$/.test(f)).sort() : [])
   for (const [slug, g] of Object.entries(require(`./src/guides/${f}`))) for (const l of LANGS) if (g[l]) GUIDES[l][slug] = g[l];
+/* extra.js: { slug: { lang: "paragraph" } } appended to the last section of a guide */
+if (fs.existsSync(path.join(__dirname, "src/guides/extra.js")))
+  for (const [slug, g] of Object.entries(require("./src/guides/extra.js"))) for (const l of LANGS) if (g[l] && GUIDES[l][slug]) {
+    const secs = GUIDES[l][slug].map(([h, t]) => [h, [].concat(t)]); secs[secs.length - 1][1].push(g[l]); GUIDES[l][slug] = secs;
+  }
 const OUT = path.join(__dirname, "public");
 const PARAMS = `via=${C.affiliate.via}&fp_sid=${C.affiliate.subid}`;
 
