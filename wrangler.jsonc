@@ -1,0 +1,6 @@
+// Used only if Cloudflare deploys this repo as a Worker (static assets). Cloudflare Pages ignores it.
+{
+  "name": "nsfw-ai-shorts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
