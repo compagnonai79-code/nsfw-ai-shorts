@@ -67,6 +67,9 @@ const mode = a => { const m = {}; a.forEach(x => m[x] = (m[x] || 0) + 1); return
 const TOTALS = S.filter(s => s.total).map(s => s.total);
 const PRICE = { commonCost: mode(S.filter(s => s.paid).map(s => s.paid)), minTotal: Math.min(...TOTALS), maxTotal: Math.max(...TOTALS), commonTotal: mode(TOTALS) };
 const TOP10 = S.filter(s => s.rank > 0).sort((a, b) => b.rank - a.rank).slice(0, 10);
+/* footer: real-name creators first (most series first), then the most-cast Candy characters */
+const FOOT_STARS = [...STARS.filter(p => p.creator).sort((a, b) => b.series.length - a.series.length || a.name.localeCompare(b.name)),
+  ...STARS.filter(p => !p.creator && p.series.length).sort((a, b) => b.series.length - a.series.length).slice(0, 4)];
 const START = { popular: S.filter(s => s.rank > 0 && s.free >= 2).sort((a, b) => b.rank - a.rank).slice(0, 6), free: S.filter(s => s.free === s.n).sort(ORDER).slice(0, 6) };
 const LONGEST = S.filter(s => s.n > 5).sort((a, b) => b.n - a.n || b.total - a.total);
 const NAV_ORDER = NEWEST.map(s => s.slug);
@@ -132,11 +135,12 @@ ${o.body}
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-cols">
-<div><a class="logo" href="${L("/")}">${LOGO}<span>NSFW AI <b>Shorts</b></span></a><p class="small">${esc(T.tagline)}.</p></div>
+<div><a class="logo" href="${L("/")}">${LOGO}<span>NSFW AI <b>Shorts</b></span></a><p class="small">${esc(T.tagline)}.</p><a class="btn foot-cta" href="/go/start" ${ext}>▶ ${M.footerCta}</a></div>
 <div><h2>${U.themes}</h2>${CATKEYS.map(k => `<a href="${L(catPath(k))}">${esc(catName(k))}</a>`).join("")}</div>
 <div><h2>${M.footerCollections}</h2>${COLLKEYS.map(k => `<a href="${L(`/collection/${k}/`)}">${esc(T.collections[k].name)}</a>`).join("")}<a href="${L("/where-to-start/")}">${T.lists.start.name}</a><a href="${L("/longest-series/")}">${T.lists.longest.name}</a></div>
 <div><h2>${M.footerQuestions}</h2>${T.qpages.map(q => `<a href="${L(`/${q.slug}/`)}">${esc(q.name)}</a>`).join("")}</div>
-<div><h2>${U.popularStars}</h2>${STARS.slice(0, 8).map(p => `<a href="${L(p.path)}">${esc(p.name)}</a>`).join("")}</div>
+<div><h2>${M.footerTop}</h2>${TOP10.map(s => `<a href="${L(s.path)}">${esc(title(s))}</a>`).join("")}<a href="${L("/top-10/")}">${T.lists.top.name} →</a></div>
+<div><h2>${M.footerStars}</h2>${FOOT_STARS.map(p => `<a href="${L(p.path)}">${esc(p.name)}</a>`).join("")}<a href="${L("/stars/")}">${T.home.starsMore} →</a></div>
 <div><h2>${U.guide}</h2><a href="${L("/how-candy-shorts-work/")}">${U.guideLink}</a><a href="${L("/new/")}">${U.newLink}</a><a href="${L("/about/")}">${U.aboutLink}</a><a href="${L("/privacy/")}">${U.privacyLink}</a><a href="${L("/terms/")}">${U.termsLink}</a></div>
 </div>
 <p class="small">${esc(T.footer.note)}</p><p class="small">${esc(T.footer.aff)}</p>

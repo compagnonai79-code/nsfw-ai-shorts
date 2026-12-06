@@ -10,7 +10,7 @@ module.exports = {
     collectionsTitle: "Nach Situation", collectionsOn: "In unseren Sammlungen",
     questionsTitle: "Schnelle Antworten",
     listsTitle: "Listen",
-    footerCollections: "Sammlungen", footerQuestions: "Fragen",
+    footerTop: "Top-Serien", footerStars: "Stars & Creatorinnen", footerCta: "Mit den Gratis-Folgen starten", footerCollections: "Sammlungen", footerQuestions: "Fragen",
     epStillAlt: n => `Bild aus Folge ${n}`
   },
 

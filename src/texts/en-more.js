@@ -10,7 +10,7 @@ module.exports = {
     collectionsTitle: "Browse by situation", collectionsOn: "In our collections",
     questionsTitle: "Quick answers",
     listsTitle: "Lists",
-    footerCollections: "Collections", footerQuestions: "Questions",
+    footerTop: "Top series", footerStars: "Stars & creators", footerCta: "Start with the free episodes", footerCollections: "Collections", footerQuestions: "Questions",
     epStillAlt: n => `Episode ${n} still`
   },
 
