@@ -88,11 +88,14 @@ module.exports = {
     facts: "Profil",
     age: "Alter", type: "Typ", creator: "Candy Creator", character: "Candy-Charakter",
     bioTitle: p => `${p.short} in Candys Worten`,
-    seriesTitle: p => `Serien mit ${p.short}`
+    seriesTitle: p => `Serien mit ${p.short}`,
+    goneTitle: p => `Von Candy entfernte Serien mit ${p.name}`,
+    goneIntro: (p, n) => `Candy hat ${n === 1 ? "diese Serie" : "diese Serien"} mit ${p.short} aus Candy Shorts entfernt, ${n === 1 ? "sie ist" : "sie sind"} nicht mehr abrufbar. Hier jeweils die ähnlichste Serie, die noch verfügbar ist.`,
+    goneTo: a => `ähnlichste Serie, die noch online ist: ${a}`
   },
 
   series: {
-    title: S => `${S.title}${S.castNew ? " mit " + S.castShort : ""} (Candy Shorts): ${S.n} Folgen${S.free ? ", " + S.free + " gratis" : ""}`,
+    title: S => `${S.castLead ? S.castLead + ": " : ""}${S.title} (Candy Shorts): ${S.n} Folgen${S.free ? ", " + S.free + " gratis" : ""}`,
     desc: S => `${S.title}: eine Candy-Shorts-Serie mit ${S.n} Folgen${S.cast.length ? " und " + S.castList : ""}. ${S.free === S.n ? "Alle Folgen sind kostenlos" : S.free + " gratis, danach " + S.paid + " Tokens pro Folge"}. Besetzung, Folgenliste und wo du sie ansehen kannst.`,
     kicker: S => `Candy Shorts · ${S.n} Folgen${S.isNew ? " · Neu" : ""}`,
     factEps: "Folgen", factFree: "Gratis", factPaid: "Bezahlfolge", factTotal: "Ganze Serie", tokens: "Tokens",

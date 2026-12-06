@@ -88,11 +88,14 @@ module.exports = {
     facts: "Profil",
     age: "Âge", type: "Type", creator: "Candy Creator", character: "Personnage Candy",
     bioTitle: p => `${p.short} vue par Candy`,
-    seriesTitle: p => `Les séries avec ${p.short}`
+    seriesTitle: p => `Les séries avec ${p.short}`,
+    goneTitle: p => `Séries de ${p.name} retirées de Candy`,
+    goneIntro: (p, n) => `Candy a retiré ${n === 1 ? "cette série" : "ces séries"} avec ${p.short} de Candy Shorts : ${n === 1 ? "elle n'est" : "elles ne sont"} plus visible${n === 1 ? "" : "s"}. Voici, pour chacune, la série la plus proche encore disponible.`,
+    goneTo: a => `série la plus proche encore en ligne : ${a}`
   },
 
   series: {
-    title: S => `${S.title}${S.castNew ? " avec " + S.castShort : ""} (Candy Shorts) : ${S.n} épisodes${S.free ? ", " + S.free + " " + pl(S.free, "gratuit", "gratuits") : ""}`,
+    title: S => `${S.castLead ? S.castLead + " : " : ""}${S.title} (Candy Shorts) : ${S.n} épisodes${S.free ? ", " + S.free + " " + pl(S.free, "gratuit", "gratuits") : ""}`,
     desc: S => `${S.title} : une série Candy Shorts en ${S.n} épisodes${S.cast.length ? " avec " + S.castList : ""}. ${S.free === S.n ? "Tous les épisodes sont gratuits" : S.free + " " + pl(S.free, "gratuit", "gratuits") + ", puis " + S.paid + " tokens par épisode"}. Casting, liste des épisodes et où la regarder.`,
     kicker: S => `Candy Shorts · ${S.n} épisodes${S.isNew ? " · Nouveau" : ""}`,
     factEps: "Épisodes", factFree: "Gratuits", factPaid: "Épisode payant", factTotal: "Série entière", tokens: "tokens",

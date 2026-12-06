@@ -201,7 +201,7 @@ ${grid(NEWEST, C.eager)}
     const mainCat = cats.slice().sort((a, b) => catSeries(a).length - catSeries(b).length)[0];
     return { ...s, title: t, tpm: G.tpm, v: k => hash(s.slug) % k,
       castList: listJoin(names), castNew: listJoin(names.filter(n => !t.toLowerCase().includes(n.split(" ")[0].toLowerCase()))),
-      castShort: listJoin(shortNames.length > 3 ? shortNames.slice(0, 2).concat([U.more]) : shortNames),
+      castLead: (names.find(n => !t.toLowerCase().includes(n.split(" ")[0].toLowerCase())) || ""), castShort: listJoin(shortNames.length > 3 ? shortNames.slice(0, 2).concat([U.more]) : shortNames),
       castLinks: listJoin(castP.map(p => `<a href="${L(p.path)}">${esc(p.name)}</a>`)),
       castInfo: castP.map(p => ({ link: `<a href="${L(p.path)}">${esc(p.short)}</a>`, k: p.series.length - 1 })),
       creators: castP.filter(p => p.creator).map(p => p.name),
@@ -286,7 +286,9 @@ ${stars.length ? `<section class="wrap sect"><h2>${X.starsTitle}</h2><div class=
 <div class="ctas"><a class="btn big" href="${goStar(p)}" ${ext}>${T.chatWith(p.short)} ▸</a></div>
 ${p.bio ? `<section class="syn"><h2>${esc(X.bioTitle(p))}</h2><blockquote lang="en"><p>${esc(p.bio)}</p></blockquote></section>` : ""}
 </div></article>
-<section class="wrap sect"><h2>${esc(X.seriesTitle(p))}</h2>${grid(list)}</section>`;
+<section class="wrap sect"><h2>${esc(X.seriesTitle(p))}</h2>${grid(list)}</section>${(() => {
+  const gone = GONE.filter(r => r.title && (r.cast || []).includes(p.id) && BYSLUG[r.to]);
+  return gone.length ? `<section class="wrap sect prose"><h2>${esc(X.goneTitle(p))}</h2><p>${esc(X.goneIntro(p, gone.length))}</p><ul>${gone.map(r => `<li><b>${esc(r.title)}</b> → ${X.goneTo(`<a href="${L(BYSLUG[r.to].path)}">${esc(title(BYSLUG[r.to]))}</a>`)}</li>`).join("")}</ul></section>` : ""; })()}`;
     add(p.path, o);
   }
 
